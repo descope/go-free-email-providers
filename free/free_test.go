@@ -83,3 +83,14 @@ func TestCaseInsensitiveDomain(t *testing.T) {
 		}
 	}
 }
+
+func TestFormerFreeDomains(t *testing.T) {
+	domains := []string{
+		"poetic.com",
+	}
+	for _, domain := range domains {
+		if IsFreeDomain(domain) {
+			t.Errorf("%s is no longer a free email domain", domain)
+		}
+	}
+}
