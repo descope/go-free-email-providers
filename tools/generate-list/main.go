@@ -11,6 +11,11 @@ import (
 
 const emailListURL = "https://f.hubspotusercontent40.net/hubfs/2832391/Marketing/Lead-Capture/free-domains-2.csv"
 
+// excludedDomains are skipped when generating the list: domains that are no longer free email providers.
+var excludedDomains = map[string]struct{}{
+	"poetic.com": {},
+}
+
 func main() {
 	if err := run(); err != nil {
 		panic(err)
@@ -46,6 +51,9 @@ func run() error {
 
 	scanner := bufio.NewScanner(resp.Body)
 	for scanner.Scan() {
+		if _, skip := excludedDomains[scanner.Text()]; skip {
+			continue
+		}
 		if _, err := fmt.Fprintf(file, "\t\"%s\": {},\n", scanner.Text()); err != nil {
 			return err
 		}
