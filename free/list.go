@@ -3651,7 +3651,6 @@ var domains = map[string]struct{}{
 	"pochta.ru": {},
 	"poczta.fm": {},
 	"poczta.onet.pl": {},
-	"poetic.com": {},
 	"pokemail.net": {},
 	"pokemonpost.com": {},
 	"pokepost.com": {},
